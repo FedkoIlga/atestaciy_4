@@ -1,0 +1,53 @@
+<html>
+
+    <head>
+        <link rel="stylesheet" href = "{{url_for('static', filename='/styles/styles.css')}}">
+        <style>
+
+            body {
+            
+              background-color: #F0E68C;
+            
+            }
+            
+            </style>
+    </head>
+
+    <body>
+        <a  class = 'c' href="{{ url_for('index') }}">Главная</a>
+        <a class = 'c' href="{{ url_for('travel') }}">Путешествия</a>
+        <a class = 'c' href="{{ url_for('booking') }}">Забронировать путешествие</a>
+        <div>
+            <h2>Форма бранирования</h2> <!-- Заголовок формы бронирования -->
+            {% for field, errors in form.errors.items() %} <!-- Для высвечивания ошибок валидации -->
+                {{ ', '.join(errors) }}
+            {% endfor %}
+            <form method="POST"> <!-- Форма отправки данных методом POST -->
+
+                <div>
+                    {{ form.place.label }} {{ form.place() }} <!-- Поле ввода имени с меткой -->
+                </div>
+                <div>
+                    {{ form.datas.label }} {{ form.datas() }} <!-- Поле ввода возраста с меткой -->
+                </div>
+                <div>
+                    {{ form.money.label }} {{ form.money() }} <!-- Поле ввода email с меткой -->
+                </div>
+                <div>
+                    {{ form.usluga1.label }} {{ form.usluga1() }} <!-- Поле ввода телефона с меткой -->
+                </div>
+                <div>
+                    {{ form.usluga2.label }} {{ form.usluga2() }} <!-- Поле ввода адреса с меткой -->
+                </div>
+                <div>
+                    {{ form.name.label }} {{ form.name() }} <!-- Поле ввода адреса с меткой -->
+                </div>
+
+                <div>
+                    {{ form.submit() }} <!-- Кнопка отправки формы -->
+                </div>
+            </form>
+        </div>
+    </body>
+
+</html>

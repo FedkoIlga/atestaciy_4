@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <link rel="stylesheet" href = "{{url_for('static', filename='/styles/styles.css')}}">
+        <style>
+
+            body {
+            
+              background-color: #c8f089;
+            
+            }
+            
+            </style>
+    </head>
+    <body>
+        <a  class = 'c' href="{{ url_for('index') }}">Главная</a>
+        <a class = 'c' href="{{ url_for('travel') }}">Путешествия</a>
+        <a class = 'c' href="{{ url_for('booking') }}">Забронировать путешествие</a>
+        <p>Добро пожаловать, {{name}}! Вы успешно забронировали поездку!</p>
+        <p>Желаем Вам отлично провести время и насладиться путешествием! </p>
+        <img src="{{url_for('static', filename='/2.jpg')}}">
+    </body>
+</html>

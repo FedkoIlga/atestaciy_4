@@ -1,0 +1,54 @@
+<html>
+
+    <head>  
+        <link rel="stylesheet" href = "{{url_for('static', filename='/styles/styles.css')}}"> 
+        <style>
+
+            body {
+            
+              background-color: #89d8f0;
+            
+            }
+            
+            </style>  
+    </head>
+
+    <body>
+        <!-- Гиперссылки на страницы сайта -->
+        <a  class = 'c' href="{{ url_for('index') }}">Главная</a>
+        <a class = 'c' href="{{ url_for('travel') }}">Путешествия</a>
+        <a class = 'c' href="{{ url_for('booking') }}">Забронировать путешествие</a>
+        <!-- Заголовок страницы -->
+        <h1>Путешествия</h1>
+        <!-- Начало таблицы -->
+        <table border="2">
+            <!-- Заголовки столбцов таблицы -->
+            <tr>
+                <th class = 'color'>ID</th>
+                <th class = 'name_st'>Place</th>
+                <th >Data</th>
+                <th>Money</th>
+                <th>Usluga1</th>
+                <th>Usluga2</th>
+                <th class = 'color'>Name</th>
+                
+
+            </tr>
+            <!-- Цикл для каждого пользователя в списке путешествий -->
+            {% for travel in travels %}
+                <!-- Создание строки таблицы для каждого путешествия -->
+                <tr>
+                    <td>{{travel.id}}</td>
+                    <td>{{ travel.place}}</td>
+                    <td>{{ travel.datas }}</td>
+                    <td>{{ travel.money }}</td>
+                    <td>{{ travel.usluga1 }}</td>
+                    <td>{{ travel.usluga2 }}</td>
+                    <td>{{ travel.name }}</td>
+                    
+                </tr>
+            {% endfor %}
+        </table>   
+        <img src="{{url_for('static', filename='/3.jpg')}}">     
+    </body>
+</html>

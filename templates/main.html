@@ -1,0 +1,20 @@
+<html>
+    <head>
+        <link rel="stylesheet" href = "{{url_for('static', filename='/styles/styles.css')}}"> 
+        <style>body {
+
+            background-color: #8dfabc;
+          
+          } 
+        </style>
+    </head>
+    <body>
+        <a  class = 'c' href="{{ url_for('index') }}">Главная</a>
+        <a class = 'c' href="{{ url_for('travel') }}">Путешествия</a>
+        <a class = 'c' href="{{ url_for('booking') }}">Забронировать путешествие</a>
+        <h1 >Главная</h1>
+        <img src="{{url_for('static', filename='/1.jpeg')}}" width="1000px" height="700px">
+        <p>Добро пожаловать на наш сайт, мы подберем путешествие под любой вкус.</p>
+        <p>Сейчас у нас идут скидки на путешествия на север страны.Такие поездки включают в себя экскурсии по фермам белых медведий, прогулку на оленях, а также вы сможете побывать на настоящем атомном ледоколе </p>
+    </body>
+</html>
